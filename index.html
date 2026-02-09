@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Free Community ASD - Palestra a Volpago del Montello (TV). Corsi di Boxe, Kick-boxing, Functrional training per tutte le età e livelli. Allenamenti professionali per preparazione fisica e mentale.">
+    <meta name="keywords"
+        content="boxe, kick-boxing, functional-training, functional-cross-training, palestra, Volpago del Montello, Treviso, arti marziali, fitness, allenamento">
+    <meta name="author" content="Free Community ASD">
+    <meta property="og:title" content="Free Community ASD - Boxe & Kick-boxing">
+    <meta property="og:description"
+        content="Allenamenti per tutte le etÃ  e livelli. Boxe, Kick-boxing, Functional-training, Functional-cross-training a Volpago del Montello (TV)">
+    <meta property="og:type" content="website">
+    <title>Free Community ASD - Boxe, Kick-boxing | Volpago del Montello (TV)</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --nero: #000000;
+            --bianco: #ffffff;
+            --grigio-chiaro: #f5f5f5;
+            --grigio-medio: #cccccc;
+            --grigio-scuro: #333333;
+            --rosso-accento: #dc143c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--grigio-scuro);
+            background-color: var(--bianco);
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Bebas Neue', 'Anton', Impact, sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Animazioni Gradient Text */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px rgba(220, 20, 60, 0.5), 0 0 20px rgba(220, 20, 60, 0.3);
+            }
+
+            50% {
+                text-shadow: 0 0 20px rgba(220, 20, 60, 0.8), 0 0 40px rgba(220, 20, 60, 0.6);
+            }
+        }
+
+        @keyframes redGlitch {
+
+            0%,
+            100% {
+                text-shadow: 3px 0 0 rgba(220, 20, 60, 0.8), -3px 0 0 rgba(255, 100, 100, 0.6);
+            }
+
+            50% {
+                text-shadow: -3px 0 0 rgba(220, 20, 60, 0.8), 3px 0 0 rgba(255, 100, 100, 0.6);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        /* Titoli con Effetti */
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #dc143c, #ff6b6b, #dc143c, #ff1744);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite, glowPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(220, 20, 60, 0.3));
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--nero);
+            font-weight: bold;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #dc143c, transparent);
+            margin: 1rem auto 0;
+            animation: shimmer 3s infinite;
+        }
+
+        /* Logo con Effetto Glow */
+        .logo {
+            color: var(--bianco);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            text-shadow: 0 0 15px rgba(220, 20, 60, 0.6);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        .logo:hover {
+            opacity: 1;
+            text-shadow: 0 0 25px rgba(220, 20, 60, 0.9);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--rosso-accento), var(--bianco));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(220, 20, 60, 0.6);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .logo:hover .logo-icon {
+            box-shadow: 0 0 30px rgba(220, 20, 60, 0.9);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--nero);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--bianco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--rosso-accento);
+            transition: width 0.3s;
+            box-shadow: 0 0 8px rgba(220, 20, 60, 0.6);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--rosso-accento);
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.5);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--bianco);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu-toggle:hover {
+            color: var(--rosso-accento);
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            background: black;
+        }
+
+        .section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000" width="1200" height="600"/><path fill="%23111" d="M0 400l50-16.7c50-16.3 150-50 250-50s200 33.7 300 50 200 16.7 300 0 200-50 250-66.7L1200 300v300H0z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--bianco);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-content .hero-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: glowPulse 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.4);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--rosso-accento), #ff6b6b);
+            color: var(--bianco);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4), 0 0 20px rgba(220, 20, 60, 0.3);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #ff6b6b, var(--rosso-accento));
+            color: var(--nero);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.6), 0 0 40px rgba(220, 20, 60, 0.5);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+            font-size: 20px;
+        }
+
+        .card {
+            background: var(--bianco);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--nero), var(--rosso-accento));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(220, 20, 60, 0.2);
+            border-color: var(--rosso-accento);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--nero), var(--rosso-accento));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--bianco);
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(220, 20, 60, 0.4);
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 0 30px rgba(220, 20, 60, 0.7);
+        }
+
+        .card h3 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--nero);
+            font-size: 1.8rem;
+        }
+
+        .card p {
+            text-align: center;
+            color: var(--grigio-scuro);
+            line-height: 1.8;
+        }
+
+        .course-card {
+            background: var(--bianco);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(220, 20, 60, 0.2);
+            border-color: var(--rosso-accento);
+        }
+
+        .course-header {
+            color: var(--bianco);
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 10rem;
+            box-shadow: inset 0 0 20px rgba(220, 20, 60, 0.3);
+        }
+
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.8;
+            }
+        }
+
+        .course-body {
+            padding: 2rem;
+        }
+
+        .course-body h3 {
+            color: var(--nero);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--nero), var(--rosso-accento));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .course-body p {
+            color: var(--grigio-scuro);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--nero);
+            color: var(--bianco);
+        }
+
+        .contact-section .section-title {
+            color: var(--bianco);
+            background: linear-gradient(90deg, #dc143c, #ff6b6b, #dc143c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-section .section-subtitle {
+            color: var(--grigio-medio);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--grigio-scuro);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--rosso-accento);
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4), 0 0 20px rgba(220, 20, 60, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .contact-card h3 {
+            color: var(--bianco);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-card p {
+            color: var(--grigio-medio);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .contact-card a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .contact-card a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.6);
+        }
+
+        /* Map Card */
+        .map-card {
+            background: var(--grigio-scuro);
+            border-radius: 15px;
+            padding: 0;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            overflow: hidden;
+            grid-column: span 1;
+        }
+
+        .map-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--rosso-accento);
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.4);
+        }
+
+        .map-card-header {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .map-card-header h3 {
+            color: var(--bianco);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.5);
+        }
+
+        .map-card-header p {
+            color: var(--grigio-medio);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        #map {
+            width: 100%;
+            height: 400px;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            background: linear-gradient(135deg, var(--rosso-accento), var(--nero));
+            color: var(--bianco);
+            text-align: center;
+            padding: 5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mission-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffffff, #ffcccc, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mission-content p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .mission-image {
+            max-width: 300px;
+            width: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--nero);
+            color: var(--bianco);
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            text-shadow: 0 0 15px rgba(220, 20, 60, 0.6);
+        }
+
+        .footer-content p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--bianco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--rosso-accento);
+            border-color: var(--rosso-accento);
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.5);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons a img {
+            max-width: 50px;
+            max-height: 50px;
+            border-radius: 100px;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.3);
+        }
+
+        .social-icons a:hover img {
+            box-shadow: 0 0 25px rgba(220, 20, 60, 0.7);
+            transform: scale(1.1);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--nero);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                padding: 0.75rem 0;
+                text-align: center;
+            }
+
+            .nav-menu a::after {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            main {
+                margin-top: 70px;
+            }
+
+            .section {
+                padding: 4rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero {
+                height: auto;
+                min-height: 450px;
+            }
+
+            .hero-content {
+                padding: 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero-content .hero-emoji {
+                font-size: 2.5rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero-content p {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 3rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .card h3 {
+                font-size: 1.3rem;
+            }
+
+            .card p {
+                font-size: 0.95rem;
+            }
+
+            .course-card {
+                margin: 0;
+            }
+
+            .course-header {
+                min-height: 150px;
+                padding: 1rem;
+                font-size: 1.2rem;
+            }
+
+            .course-body {
+                padding: 1.5rem;
+            }
+
+            .course-body h3 {
+                font-size: 1.4rem;
+            }
+
+            .course-body p {
+                font-size: 0.9rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-card {
+                padding: 1.5rem;
+            }
+
+            .contact-icon {
+                font-size: 2rem;
+            }
+
+            .contact-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .contact-card p {
+                font-size: 0.9rem;
+            }
+
+            .map-card {
+                grid-column: span 1;
+            }
+
+            #map {
+                height: 300px;
+            }
+
+            .mission-section {
+                padding: 3rem 1.5rem;
+                gap: 2rem;
+            }
+
+            .mission-content {
+                order: 2;
+            }
+
+            .mission-section img {
+                order: 1;
+                max-width: 250px;
+                height: auto;
+            }
+
+            .mission-content h2 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .mission-content p {
+                font-size: 1.1rem;
+            }
+
+            .footer-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .footer-content p {
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+            }
+
+            .footer-links {
+                gap: 0.5rem;
+            }
+
+            .footer-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .social-icons {
+                gap: 0.8rem;
+            }
+
+            .social-icons a img {
+                max-width: 45px;
+                max-height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .logo span {
+                display: none;
+            }
+
+            main {
+                margin-top: 60px;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-content p {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            .card p {
+                font-size: 0.85rem;
+            }
+
+            .course-body p {
+                font-size: 0.85rem;
+            }
+
+            .contact-card p {
+                font-size: 0.85rem;
+            }
+
+            .mission-content p {
+                font-size: 1rem;
+            }
+
+            .footer-links a {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .title-course {
+            text-align: center;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div><img src="./logo.jpg"
+                        style="max-width: 50px; max-height: 50px;border-radius: 100px; margin-right: 10px;"></div>
+                <span>Free Community ASD</span>
+            </a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#corsi">Corsi</a></li>
+                <li><a href="#chi-siamo">Chi Siamo</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content fade-in-up">
+                <div style="margin-top: 1rem;"><img src="./logo.jpg" style="max-width: 200px;
+  max-height: 202px;
+  border-radius: 100px;
+  border-color: #f00;
+  border-width: 6px;
+  border-style: solid;
+  height: 180px;"></div>
+                <h1>Free Community ASD</h1>
+                <p>Boxe • Kick Boxe • Functional Training • Capoeira</p>
+                <p>🔥 Allenamenti per tutte le età e livelli<br>
+                    💪 Preparazione fisica e mentale<br>
+                    📍 Via Adige 13, Volpago del Montello (TV)</p>
+                <a href="#contatti" class="cta-button">Contattaci Ora</a>
+            </div>
+        </section>
+        <!-- Courses Section -->
+        <section id="corsi" class="section">
+            <h2 class="section-title" style="color: #fff;">I Nostri Corsi</h2>
+            <p class="section-subtitle" style="color: #fff;">Scopri la disciplina perfetta per te</p>
+
+            <div class="cards-grid">
+                <div class="course-card">
+                    <div class="course-header" style="background-image: url(./boxe.jpg);   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center center;"></div>
+                    <div class="course-body">
+                        <h1 class="title-course">BOXE</h1>
+                        <p>Migliora forza, resistenza e agilità con il nostro corso di Boxe: allenamento completo per
+                            corpo e mente, adatto a tutti i livelli.</p>
+
+                        <p><b>Orari</b></p>
+
+                        <p>
+                            <b>Boxe Amatoriale</b> dal Lunedì, Mercoledì e Venerdì dalle 20:00 alle 21:00<br>
+                            <b>Boxe</b> il Lunedì, Mercoledì e Venerdì dalle 17:30 alle 19:00
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header" style="background-image: url(./functional-cross-training.jpg);   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center center;"></div>
+                    <div class="course-body">
+                        <h1 class="title-course">FUNCTIONAL CROSS TRAINING</h1>
+                        <p>
+                            Allenamento completo, intenso e funzionale per corpo e mente
+
+                        </p>
+                        <p><b>Orari</b></p>
+
+                        <p> Lunedì 19.30 - 20.00
+                            <br>
+                            Mercoledì 19.30 - 20.00
+                            <br>
+                            Venerdì 19.30 - 20.00
+                        </p>
+
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header" style="background-image: url(./kick-boxe.jpg);   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center center;"></div>
+                    <div class="course-body">
+                        <h1 class="title-course">KICK BOXING</h1>
+                        <p>
+                            Allenamento completo che combina tecniche di pugilato e calci, perfetto per migliorare
+                            coordinazione, resistenza e forza. Ideale per chi cerca un workout intenso e vuole imparare
+                            l'autodifesa.
+                        </p>
+                        <p><b>Orari</b></p>
+
+                        <p> <b>Bambini:</b> il Martedì e il Giovedì dalle 17:00 alle 18:00
+                            <br>
+                            <b>Ragazzi:</b> Martedì e il Giovedì dalle 18:00 alle 19:00, il Mercoledì e il Venerdì dalle
+                            17:30
+                            alle 19:00
+                            <br>
+                            <b>Adulti:</b> Lunedì, il Mercoledì e il Venerdì dalle 17:30 alle 19:00
+                        </p>
+                    </div>
+                </div>
+
+
+
+                <div class="course-card">
+                    <div class="course-header" style="background-image: url(./functional-training.jpg);   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center center;"></div>
+                    <div class="course-body">
+                        <h1 class="title-course">FUNCTIONAL TRAINING</h1>
+                        <p>
+
+                            Allenamento dinamico che migliora forza, equilibrio e mobilità. Adatto a tutti i livelli
+                        </p>
+                        <p><b>Orari</b></p>
+
+                        <p>
+                            Lunedì 09:30 - 11:00, 16:00 - 17:30 e 19:30 - 20:00
+                            <br>
+                            Mercoledì 09:30 - 11:00, 16:00 - 17:30 e 19:30 - 21:00
+                            <br>
+                            Venerdì 09:30 - 11:00, 16:00 - 17:30 e 19:30 - 21:00
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="course-card">
+                    <div class="course-header" style="background-image: url(./capoeira.jpg);   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center center;"></div>
+                    <div class="course-body">
+                        <h1 class="title-course">CAPOEIRA</h1>
+                        <p>Arte marziale brasiliana che combina danza, acrobazie e musica. Migliora agilità,
+                            equilibrio
+                            e coordinazione, adatta a tutti i livelli.</p>
+
+                        <p><b>Orari</b></p>
+                        <p>Il Martedì e il Giovedì dalle 19:30 alle 21:00</p>
+
+
+                    </div>
+                </div>
+
+
+
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section id="chi-siamo" class="mission-section" style="display: flex;">
+            <div style=" min-height: 200px">
+                <img src="./profile-big.webp" alt="" style="background: #00000054;
+  border-radius: 460px;">
+            </div>
+
+            <div class="mission-content" style="align-content: center;">
+                <p>In questa palestra la frase
+                    "non ce la faccio"
+                    non esiste <br>
+                    ~ Maurizio Rigo
+                    Founder & Coach.</p>
+            </div>
+        </section>
+
+
+
+
+        <!-- Services Section -->
+        <section id="servizi" class="section">
+            <h2 class="section-title" style="color: white;">Perché Sceglierci</h2>
+            <p class="section-subtitle">Allenamento professionale in un ambiente accogliente e motivante</p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Istruttori Qualificati</h3>
+                    <p>Team di professionisti con esperienza pluriennale nelle arti marziali e nella preparazione
+                        atletica.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⭐</div>
+                    <h3>Tutti i Livelli</h3>
+                    <p>Corsi adatti a principianti, intermedi e avanzati. Ognuno trova il proprio percorso di crescita.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💪</div>
+                    <h3>Preparazione Completa</h3>
+                    <p>Allenamento fisico, tecnico e mentale per raggiungere i tuoi obiettivi sportivi e personali.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Ambiente Motivante</h3>
+                    <p>Una comunità di appassionati che si supportano a vicenda nel raggiungimento dei propri obiettivi.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Attrezzature Moderne</h3>
+                    <p>Palestra dotata di attrezzature professionali per un allenamento sicuro ed efficace.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🕐</div>
+                    <h3>Orari Flessibili</h3>
+                    <p>Ampia gamma di orari per adattarsi alle esigenze di lavoro e studio di tutti.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="mission-section">
+            <div class="mission-content">
+                <h2>La Nostra Missione</h2>
+                <p>Fare ginnastica, muoversi, allenarsi è la migliore medicina per il nostro corpo e la migliore tattica
+                    di prevenzione. Crediamo nel potere dello sport di trasformare le vite, costruire carattere e creare
+                    una comunità forte e solidale.</p>
+            </div>
+
+
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contatti" class="section contact-section">
+            <h2 class="section-title">Contattaci</h2>
+            <p class="section-subtitle">Vieni a trovarci o scrivici per maggiori informazioni</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3 style="font-size: 25px;">Dove Siamo</h3>
+                    <p style="font-size: 20px;">Via Adige 13<br>Volpago del Montello (TV)<br>Italia</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3 style="font-size: 25px;">Telefono</h3>
+                    <p style="font-size: 25px;"><a href="tel:+393346630586">334 663 0586</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3 style="font-size: 25px;">Email</h3>
+                    <p style="font-size: 20px;"><a
+                            href="mailto:free.community.asd@gmail.com">free.community.asd@gmail.com</a></p>
+                </div>
+
+
+            </div>
+            <div class="map-card" style="margin-top: 3rem;">
+                <div class="map-card-header">
+                    <h3>🗺️ VIENI A TROVARCI</h3>
+                    <p>Via Adige 13, Volpago del Montello (TV)</p>
+                </div>
+                <div id="map"></div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+        
+    </script>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (e) {
+            const navMenu = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+
+            if (!navMenu.contains(e.target) && !toggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .course-card, .contact-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.5)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
+            }
+        });
+
+        // Initialize Leaflet Map
+        const map = L.map('map').setView([45.778, 12.111], 10);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Custom marker icon
+        const customIcon = L.divIcon({
+            className: 'custom-marker',
+            html: '<div style="background-color: #dc143c; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-size: 16px;">🥊</div>',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+        });
+
+        // Add marker
+        const marker = L.marker([45.778, 12.111], { icon: customIcon }).addTo(map);
+
+        // Add popup
+        marker.bindPopup('<div style="text-align: center; font-family: \'Bebas Neue\', sans-serif;"><strong style="font-size: 16px;">FREE COMMUNITY ASD</strong><br>Via Adige 13<br>Volpago del Montello (TV)</div>');
+    </script>
+
+</body>
+
+</html>
